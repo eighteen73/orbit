@@ -41,10 +41,9 @@ class RateLimits {
 	 */
 	public function woocommerce_checkout(): array {
 		return [
-			'enabled' => true,
 			'proxy_support' => true,
-			'limit' => 20,
-			'seconds' => 60,
+			'limit'         => 20,
+			'seconds'       => 60,
 		];
 	}
 }
