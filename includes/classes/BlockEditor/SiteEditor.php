@@ -2,7 +2,8 @@
 /**
  * Environment-gated Site Editor.
  *
- * Block theme templates, template parts and global styles are version
+ * Opt-in by returning false from the orbit_enable_site_editor filter. Then
+ * block theme templates, template parts and global styles are version
  * controlled in the theme. Outside of local/development environments the
  * Site Editor is disabled entirely so nothing can be saved to the database,
  * and any database overrides that already exist are ignored so the theme
@@ -61,24 +62,30 @@ class SiteEditor {
 	}
 
 	/**
-	 * Whether the Site Editor is enabled for this environment.
+	 * Whether the Site Editor is available on this environment.
 	 *
 	 * Evaluated lazily so themes can filter it.
 	 *
 	 * @return bool
 	 */
 	public function is_enabled(): bool {
-		$enabled = in_array( $this->environment(), self::ENABLED_ENVIRONMENTS, true );
-
 		/**
-		 * Filters whether the Site Editor is enabled.
+		 * Filters whether the Site Editor is enabled on all environments.
 		 *
-		 * When disabled, the Site Editor UI is removed, template/template part/global
-		 * styles REST writes are rejected and existing database overrides are ignored.
+		 * Enabled by default, as ignoring database templates and global styles is
+		 * a breaking change for sites that were built with the Site Editor. Return
+		 * false to keep the Site Editor available on local and development
+		 * environments only. Elsewhere the Site Editor UI is removed,
+		 * template/template part/global styles REST writes are rejected and
+		 * existing database overrides are ignored.
 		 *
-		 * @param bool $enabled True on local and development environments.
+		 * @param bool $enabled Default true.
 		 */
-		return (bool) apply_filters( 'orbit_enable_site_editor', $enabled );
+		if ( apply_filters( 'orbit_enable_site_editor', true ) ) {
+			return true;
+		}
+
+		return in_array( $this->environment(), self::ENABLED_ENVIRONMENTS, true );
 	}
 
 	/**
