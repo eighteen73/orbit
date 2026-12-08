@@ -42,6 +42,7 @@ class Plugin {
 		Notifications\DisableEmails::instance()->setup();
 		Performance\Fast404::instance()->setup();
 		Security\DisableAPI::instance()->setup();
+		Security\DisableRandomRedirect::instance()->setup();
 		Security\DisableXMLRPC::instance()->setup();
 		Security\Headers::instance()->setup();
 		Security\HideAuthor::instance()->setup();
