@@ -12,6 +12,9 @@
 		"ergebnis/composer-normalize": "^2.48",
 		"pelago/emogrifier": "7.3"
 	},
+	"conflict": {
+		"wpackagist-plugin/disable-json-api": "*"
+	},
 	"minimum-stability": "stable",
 	"autoload": {
 		"psr-4": {
